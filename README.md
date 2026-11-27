@@ -1,8 +1,15 @@
+> **本仓库是 [Shen-18/dsh-ofm-balance](https://github.com/Shen-18/dsh-ofm-balance) 的修改版（fork）**，插件 id 改为 `dsh-ofm-watch`，可与原插件并存。
+> 相对上游的改动：
+>
+> 1. **无分母时不再显示「—」**：像 MiniMax 这种只报总额、不报积分包的渠道，卡片直接显示真实余额（如 `397.34 credits`），只有算得出比例时才显示百分比，绝不编造 100%；
+> 2. **虚线轨道只表示「有余额、比例未知」**：真实 0 余额（Cline / ZCode）保持空轨道，不装饰；
+> 3. 单位兜底：网关不下发 `unit` 时，MiniMax 按 `credits` 显示。
+
 <div align="center">
 
-<img src="icon.svg" width="96" alt="dsh-ofm-balance" />
+<img src="icon.svg" width="96" alt="dsh-ofm-watch" />
 
-# dsh-ofm-balance
+# dsh-ofm-watch
 
 **在 DSH 侧栏显示 [Our Free Model](https://github.com/Ebony-Vinyl/dsh-our-free-model)（OFM）网关各渠道的剩余额度。**
 
@@ -13,7 +20,7 @@
 
 [![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.0--rc.2-4c6ef5?style=flat-square&labelColor=454a54)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/Shen-18/dsh-ofm-balance?style=flat-square&label=%E2%98%85&color=08C)](https://github.com/Shen-18/dsh-ofm-balance)
+[![GitHub stars](https://img.shields.io/github/stars/Shen-18/dsh-ofm-watch?style=flat-square&label=%E2%98%85&color=08C)](https://github.com/Shen-18/dsh-ofm-watch)
 [![dependencies](https://img.shields.io/badge/dependencies-0-success?style=flat-square)](package.json)
 
 </div>
@@ -94,7 +101,7 @@ OFM 把十来个渠道（CodeArts、TRAE、Qoder……）挂在同一个网关�
 
 ### 如何调整（图形界面）
 
-在 DSH 的 **插件** 页打开本插件（`dsh-ofm-balance`）详情页，正文顶部的 **数据源** 与
+在 DSH 的 **插件** 页打开本插件（`dsh-ofm-watch`）详情页，正文顶部的 **数据源** 与
 **渠道显示** 区块即控制面板。渠道分成两组：
 
 - **已登录账号** — 数据源里确实有账号的渠道
@@ -107,7 +114,7 @@ OFM 把十来个渠道（CodeArts、TRAE、Qoder……）挂在同一个网关�
 - 右侧状态标签
 
 **勾选未登录的渠道时会弹窗确认**——那种渠道没有账号可读，现在不会有任何数字。
-改动即时生效并写入 `$DSH_HOME/dsh-ofm-balance/settings.json`。
+改动即时生效并写入 `$DSH_HOME/dsh-ofm-watch/settings.json`。
 
 > **为什么不放在宿主自动生成的配置表单里**：DSH 会从插件的 `Config` schema 自动生成设置页，
 > 但它只渲染标量字段；`array` 类型的渠道列表在那里渲染不出可用的复选框，也无法在
@@ -127,7 +134,7 @@ OFM 把十来个渠道（CodeArts、TRAE、Qoder……）挂在同一个网关�
 
 ### 如何调整（配置文件）
 
-也可以直接编辑 `$DSH_HOME/dsh-ofm-balance/settings.json`：
+也可以直接编辑 `$DSH_HOME/dsh-ofm-watch/settings.json`：
 
 ```json
 {
@@ -170,14 +177,14 @@ OFM 把十来个渠道（CodeArts、TRAE、Qoder……）挂在同一个网关�
 ## 安装
 
 ```bash
-dsh plugin --profile <profile> add github:Shen-18/dsh-ofm-balance
+dsh plugin --profile <profile> add github:Shen-18/dsh-ofm-watch
 ```
 
 也可以使用仓库地址或本地路径：
 
 ```bash
-dsh plugin --profile <profile> add https://github.com/Shen-18/dsh-ofm-balance
-dsh plugin --profile <profile> add link:/绝对路径/dsh-ofm-balance
+dsh plugin --profile <profile> add https://github.com/Shen-18/dsh-ofm-watch
+dsh plugin --profile <profile> add link:/绝对路径/dsh-ofm-watch
 ```
 
 > 本机 profile 名不一定是 `web`，请替换成自己的（例如桌面端常见的是 `desktop`）。
@@ -187,7 +194,7 @@ dsh plugin --profile <profile> add link:/绝对路径/dsh-ofm-balance
 每个版本都附带一个预构建的安装包，供插件市场直接提供：
 
 ```
-https://github.com/Shen-18/dsh-ofm-balance/releases/latest/download/dsh-ofm-balance.tgz
+https://github.com/Shen-18/dsh-ofm-watch/releases/latest/download/dsh-ofm-watch.tgz
 ```
 
 该文件名**不含版本号**，因此 `latest/download/` 在每次发版后仍然有效，不会像
@@ -197,7 +204,7 @@ https://github.com/Shen-18/dsh-ofm-balance/releases/latest/download/dsh-ofm-bala
 手动安装：
 
 1. 把本目录加入 profile 的 `package.json` → `dependencies`
-2. 把包名 `dsh-ofm-balance` 追加到 `dsh.profile.bundles`
+2. 把包名 `dsh-ofm-watch` 追加到 `dsh.profile.bundles`
 3. 在 profile 目录执行 `pnpm install`
 4. 重启宿主
 
@@ -218,7 +225,7 @@ https://github.com/Shen-18/dsh-ofm-balance/releases/latest/download/dsh-ofm-bala
 | `hiddenChannels` | `[]` | （初始值）隐藏的已登录渠道 |
 | `revealedChannels` | `[]` | （初始值）额外显示的无账号渠道 |
 
-> 渠道开关的**实际值**存在 `$DSH_HOME/dsh-ofm-balance/settings.json`，由插件详情页的面板维护。
+> 渠道开关的**实际值**存在 `$DSH_HOME/dsh-ofm-watch/settings.json`，由插件详情页的面板维护。
 > 配置里的 `hiddenChannels` / `revealedChannels` 只作为首次运行的初始值。
 > 数据源的**实际选择**也存在同一个文件里（`source` 键），优先级高于配置项——避免配置项与用户点击互相打架。
 
@@ -228,13 +235,13 @@ https://github.com/Shen-18/dsh-ofm-balance/releases/latest/download/dsh-ofm-bala
 
 | 方法 | 路径 | 用途 |
 | --- | --- | --- |
-| `GET` | `/api/dsh-ofm-balance/overview` | 当前快照与探测报告 |
-| `POST` | `/api/dsh-ofm-balance/refresh` | 立即探测并返回新快照 |
-| `GET` | `/api/dsh-ofm-balance/channels` | 渠道分类结果（含显示名称），供设置面板使用 |
-| `POST` | `/api/dsh-ofm-balance/visibility` | 保存渠道开关，请求体 `{ hidden, revealed }` |
-| `GET` | `/api/dsh-ofm-balance/sources` | 数据源探测结果、当前选择、是否需要询问 |
-| `POST` | `/api/dsh-ofm-balance/sources` | 切换数据源，请求体 `{ source: "plugin" \| "desktop" }` |
-| `POST` | `/api/dsh-ofm-balance/view-session` | 报告侧栏正在显示哪个会话，请求体 `{ sessionId }`；用于让折叠态显示**该会话**的渠道 |
+| `GET` | `/api/dsh-ofm-watch/overview` | 当前快照与探测报告 |
+| `POST` | `/api/dsh-ofm-watch/refresh` | 立即探测并返回新快照 |
+| `GET` | `/api/dsh-ofm-watch/channels` | 渠道分类结果（含显示名称），供设置面板使用 |
+| `POST` | `/api/dsh-ofm-watch/visibility` | 保存渠道开关，请求体 `{ hidden, revealed }` |
+| `GET` | `/api/dsh-ofm-watch/sources` | 数据源探测结果、当前选择、是否需要询问 |
+| `POST` | `/api/dsh-ofm-watch/sources` | 切换数据源，请求体 `{ source: "plugin" \| "desktop" }` |
+| `POST` | `/api/dsh-ofm-watch/view-session` | 报告侧栏正在显示哪个会话，请求体 `{ sessionId }`；用于让折叠态显示**该会话**的渠道 |
 
 ## 数据来源
 

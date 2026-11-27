@@ -1,8 +1,15 @@
+> **This repository is a fork of [Shen-18/dsh-ofm-balance](https://github.com/Shen-18/dsh-ofm-balance)**; the plugin id is now `dsh-ofm-watch`, so it can coexist with the original.
+> Changes over upstream:
+>
+> 1. **No more "—" when the ratio is unknown**: channels that report a total without bundles (MiniMax) now show the real amount (`397.34 credits`); a percentage appears only when the denominator is known — never a fabricated 100%;
+> 2. **The dashed track now means "there is a balance, the ratio is unknown"**: a genuine zero (Cline / ZCode) keeps the plain empty track;
+> 3. Unit fallback: when the gateway ships no `unit`, MiniMax renders as `credits`.
+
 <div align="center">
 
-<img src="icon.svg" width="96" alt="dsh-ofm-balance" />
+<img src="icon.svg" width="96" alt="dsh-ofm-watch" />
 
-# dsh-ofm-balance
+# dsh-ofm-watch
 
 **Per-channel credit balances for the [Our Free Model](https://github.com/Ebony-Vinyl/dsh-our-free-model) (OFM) gateway, shown in the DSH sidebar.**
 
@@ -13,7 +20,7 @@
 
 [![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.0--rc.2-4c6ef5?style=flat-square&labelColor=454a54)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/Shen-18/dsh-ofm-balance?style=flat-square&label=%E2%98%85&color=08C)](https://github.com/Shen-18/dsh-ofm-balance)
+[![GitHub stars](https://img.shields.io/github/stars/Shen-18/dsh-ofm-watch?style=flat-square&label=%E2%98%85&color=08C)](https://github.com/Shen-18/dsh-ofm-watch)
 [![dependencies](https://img.shields.io/badge/dependencies-0-success?style=flat-square)](package.json)
 
 </div>
@@ -103,7 +110,7 @@ Each row has:
 
 **Revealing an unconfigured channel asks for confirmation**, because such a channel can only be
 inspected, not used through this harness. Changes apply immediately and are written to
-`$DSH_HOME/dsh-ofm-balance/settings.json`.
+`$DSH_HOME/dsh-ofm-watch/settings.json`.
 
 > **Why not the host's generated settings form?** DSH derives a settings page from the plugin's
 > `Config` schema, but it renders scalar fields only; an `array` channel list gets no usable
@@ -128,7 +135,7 @@ to the position the slot gave it, rather than erroring.
 
 ### Adjusting it (config file)
 
-You can also edit `$DSH_HOME/dsh-ofm-balance/settings.json` directly:
+You can also edit `$DSH_HOME/dsh-ofm-watch/settings.json` directly:
 
 ```json
 {
@@ -174,14 +181,14 @@ tinted** — colouring both makes the name read like a status label and competes
 ## Install
 
 ```bash
-dsh plugin --profile <profile> add github:Shen-18/dsh-ofm-balance
+dsh plugin --profile <profile> add github:Shen-18/dsh-ofm-watch
 ```
 
 A repository URL or a local path works just as well:
 
 ```bash
-dsh plugin --profile <profile> add https://github.com/Shen-18/dsh-ofm-balance
-dsh plugin --profile <profile> add link:/absolute/path/to/dsh-ofm-balance
+dsh plugin --profile <profile> add https://github.com/Shen-18/dsh-ofm-watch
+dsh plugin --profile <profile> add link:/absolute/path/to/dsh-ofm-watch
 ```
 
 > Your profile may not be called `web`; substitute your own (desktop builds commonly use `desktop`).
@@ -191,7 +198,7 @@ dsh plugin --profile <profile> add link:/absolute/path/to/dsh-ofm-balance
 Every release carries a prebuilt archive so storefronts can offer it directly:
 
 ```
-https://github.com/Shen-18/dsh-ofm-balance/releases/latest/download/dsh-ofm-balance.tgz
+https://github.com/Shen-18/dsh-ofm-watch/releases/latest/download/dsh-ofm-watch.tgz
 ```
 
 The asset name carries **no version**, so `latest/download/` keeps working after every release
@@ -201,7 +208,7 @@ from that tgz needs no source build, which also skips the `allowBuilds` approval
 Manual install:
 
 1. add this directory to the profile's `package.json` → `dependencies`
-2. append the package name `dsh-ofm-balance` to `dsh.profile.bundles`
+2. append the package name `dsh-ofm-watch` to `dsh.profile.bundles`
 3. run `pnpm install` in the profile directory
 4. restart the host
 
@@ -221,7 +228,7 @@ Deployment-level settings on the host side (in the profile patch or the plugin's
 | `hiddenChannels` | `[]` | (initial value) configured channels to hide |
 | `revealedChannels` | `[]` | (initial value) unconfigured channels to additionally show |
 
-> The **live** toggle values live in `$DSH_HOME/dsh-ofm-balance/settings.json`, maintained by the
+> The **live** toggle values live in `$DSH_HOME/dsh-ofm-watch/settings.json`, maintained by the
 > detail-page panel. `hiddenChannels` / `revealedChannels` in the config are first-run initial values.
 
 ## HTTP API
@@ -231,10 +238,10 @@ is resolved by the host and never sent to the browser.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/dsh-ofm-balance/overview` | current snapshot and probe report |
-| `POST` | `/api/dsh-ofm-balance/refresh` | probe now and return a fresh snapshot |
-| `GET` | `/api/dsh-ofm-balance/channels` | the channel classification (with display labels) for the settings panel |
-| `POST` | `/api/dsh-ofm-balance/visibility` | persist the channel toggles, body `{ hidden, revealed }` |
+| `GET` | `/api/dsh-ofm-watch/overview` | current snapshot and probe report |
+| `POST` | `/api/dsh-ofm-watch/refresh` | probe now and return a fresh snapshot |
+| `GET` | `/api/dsh-ofm-watch/channels` | the channel classification (with display labels) for the settings panel |
+| `POST` | `/api/dsh-ofm-watch/visibility` | persist the channel toggles, body `{ hidden, revealed }` |
 
 ## Where the data comes from
 
